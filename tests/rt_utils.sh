@@ -95,7 +95,16 @@ function compute_petbounds_and_tasks_traditional_threading() {
   fi
 
   # ROF
-  rof_petlist_bounds="0 $((ROF_compute_tasks - 1))"
+  if [[ ${ROF_tasks:-0} -gt 0 ]]; then
+    rof_petlist_bounds="${n} $((n + ROF_tasks - 1))"
+    n=$((n + ROF_tasks))
+     # shellcheck disable=SC2154
+     _tasks=$(( ROF_tasks*rof_omp_num_threads ))
+     rof_nodes=$(( _tasks / TPN ))
+     if (( rof_nodes * TPN < _tasks )); then
+       rof_nodes=$(( rof_nodes + 1 ))
+     fi
+  fi
 
   # CHM
   chm_petlist_bounds="0 $((ATM_compute_tasks - 1))"
@@ -131,6 +140,7 @@ function compute_petbounds_and_tasks_traditional_threading() {
     echo "OCN_petlist_bounds: ${ocn_petlist_bounds:-}"
     echo "ICE_petlist_bounds: ${ice_petlist_bounds:-}"
     echo "WAV_petlist_bounds: ${wav_petlist_bounds:-}"
+    echo "ROF_petlist_bounds: ${rof_petlist_bounds:-}"
     echo "CHM_petlist_bounds: ${chm_petlist_bounds:-}"
     echo "MED_petlist_bounds: ${med_petlist_bounds:-}"
     echo "AQM_petlist_bounds: ${aqm_petlist_bounds:-}"
