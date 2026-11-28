@@ -1256,3 +1256,12 @@ field_dictionary:
     #
     - standard_name: smoke_fire
       canonical_units: kg m-2
+    #
+    #-----------------------------------
+    # section: river 
+    #-----------------------------------
+    #
+    - standard_name: Forr_rofl
+      alias: inst_runoff_rate_rof
+      canonical_units: kg m-2 s-1
+      description: river import to ocean - water flux due to runoff (liquid)

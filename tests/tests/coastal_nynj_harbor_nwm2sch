@@ -1,10 +1,10 @@
 ###############################################################################
 #
-# SCHISM coupled ike_shinnecock_atm2sch configuration
+# SCHISM coupled coastal_nynj_harbor_nwm2sch configuration
 #
 ###############################################################################
 
-TEST_DESCR="Compare ike_shinnecock_atm2sch results with previous trunk version"
+TEST_DESCR="Compare coastal_nynj_harbor_nwm2sch results with previous trunk version"
 
 CNTL_DIR=coastal_ike_shinnecock_atm2sch
 
@@ -67,6 +67,9 @@ ROF_tasks=4
 # configuration
 MODEL_CONFIGURE=model_configure.IN
 UFS_CONFIGURE=ufs.configure.coastal_nwm_ocn.IN
+med_model=cmeps
+med_petlist_bounds="0 7"
+med_omp_num_threads=1
 ocn_model=schism
 ocn_petlist_bounds="0 3"
 ocn_omp_num_threads=1
