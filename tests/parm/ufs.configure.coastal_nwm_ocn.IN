@@ -19,7 +19,7 @@ MED_omp_num_threads:            @[med_omp_num_threads]
 MED_attributes::
   OCN_model = @[ocn_model]
   ROF_model = @[rof_model]
-  history_n = 1
+  history_n = 6
   history_option = nhours
   history_ymd = -999
   coupling_mode = @[CPLMODE]
@@ -47,7 +47,7 @@ ROF_attributes::
   HydroConfigFile = hydro_config.yaml
   ExportType = 'mesh'
   ExportMeshFile = hgrid_ESMF.nc
-  ExportFields = Fall_roff
+  ExportFields = Forr_rofl 
 ::
 
 # Run Sequence # 
