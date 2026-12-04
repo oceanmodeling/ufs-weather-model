@@ -1,0 +1,8 @@
+if [ ! -d "INPUT" ]; then
+  mkdir INPUT
+fi
+
+rsync -arv @[INPUTDATA_ROOT]/NWM/*.CHRTOUT_DOMAIN1 INPUT/.
+rsync -arv @[INPUTDATA_ROOT]/NWM/RouteLink_CONUS.nc INPUT/.
+rsync -arv @[INPUTDATA_ROOT]/NWM/hydro_config.yaml .
+rsync -arv @[INPUTDATA_ROOT]/NWM/mapping.txt .
