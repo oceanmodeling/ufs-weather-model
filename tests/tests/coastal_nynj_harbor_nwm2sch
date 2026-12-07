@@ -6,15 +6,19 @@
 
 TEST_DESCR="Compare coastal_nynj_harbor_nwm2sch results with previous trunk version"
 
-CNTL_DIR=coastal_ike_shinnecock_atm2sch
+CNTL_DIR=coastal_nynj_harbor_nwm2sch
 
-LIST_FILES="outputs/schout_000000_1.nc \
-            outputs/schout_000000_2.nc \
-            outputs/schout_000001_1.nc \
-            outputs/schout_000001_2.nc \
-            outputs/schout_000002_1.nc \
-            outputs/schout_000002_2.nc \
-            ufs.cpld.cpl.hi.2008-08-24-00000.nc"
+lst=""
+for n in `seq -f "%06g" 0 39`
+do
+  if [ "$n" == "000000" ]; then
+    lst="outputs/schout_${n}_1.nc outputs/schout_${n}_2.nc"
+  else
+    lst="$lst outputs/schout_${n}_1.nc outputs/schout_${n}_2.nc"
+  fi
+done
+
+LIST_FILES="${lst} ufs.cpld.cpl.hi.2021-06-02-00000.nc"
 
 # deafult options
 export_coastal
