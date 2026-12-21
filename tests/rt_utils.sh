@@ -42,7 +42,7 @@ function compute_petbounds_and_tasks_traditional_threading() {
   fi
 
   local n=0
-  unset atm_petlist_bounds ocn_petlist_bounds ice_petlist_bounds wav_petlist_bounds chm_petlist_bounds med_petlist_bounds aqm_petlist_bounds fbh_petlist_bounds
+  unset atm_petlist_bounds ocn_petlist_bounds ice_petlist_bounds wav_petlist_bounds rof_petlist_bounds chm_petlist_bounds med_petlist_bounds aqm_petlist_bounds fbh_petlist_bounds
 
   local _tasks
 
@@ -94,6 +94,18 @@ function compute_petbounds_and_tasks_traditional_threading() {
      fi
   fi
 
+  # ROF
+  if [[ ${ROF_tasks:-0} -gt 0 ]]; then
+    rof_petlist_bounds="${n} $((n + ROF_tasks - 1))"
+    n=$((n + ROF_tasks))
+     # shellcheck disable=SC2154
+     _tasks=$(( ROF_tasks*rof_omp_num_threads ))
+     rof_nodes=$(( _tasks / TPN ))
+     if (( rof_nodes * TPN < _tasks )); then
+       rof_nodes=$(( rof_nodes + 1 ))
+     fi
+  fi
+
   # CHM
   chm_petlist_bounds="0 $((ATM_compute_tasks - 1))"
 
@@ -128,6 +140,7 @@ function compute_petbounds_and_tasks_traditional_threading() {
     echo "OCN_petlist_bounds: ${ocn_petlist_bounds:-}"
     echo "ICE_petlist_bounds: ${ice_petlist_bounds:-}"
     echo "WAV_petlist_bounds: ${wav_petlist_bounds:-}"
+    echo "ROF_petlist_bounds: ${rof_petlist_bounds:-}"
     echo "CHM_petlist_bounds: ${chm_petlist_bounds:-}"
     echo "MED_petlist_bounds: ${med_petlist_bounds:-}"
     echo "AQM_petlist_bounds: ${aqm_petlist_bounds:-}"
@@ -158,7 +171,7 @@ function compute_petbounds_and_tasks_esmf_threading() {
   fi
 
   local n=0
-  unset atm_petlist_bounds ocn_petlist_bounds ice_petlist_bounds wav_petlist_bounds chm_petlist_bounds med_petlist_bounds aqm_petlist_bounds fbh_petlist_bounds
+  unset atm_petlist_bounds ocn_petlist_bounds ice_petlist_bounds wav_petlist_bounds rof_petlist_bounds chm_petlist_bounds med_petlist_bounds aqm_petlist_bounds fbh_petlist_bounds
 
   # ATM
   ATM_io_tasks=${ATM_io_tasks:-0}
@@ -186,6 +199,13 @@ function compute_petbounds_and_tasks_esmf_threading() {
      WAV_tasks=$((WAV_tasks * wav_omp_num_threads))
      wav_petlist_bounds="${n} $((n + WAV_tasks - 1))"
      n=$((n + WAV_tasks))
+  fi
+
+  # ROF
+  if [[ ${ROF_tasks:-0} -gt 0 ]]; then
+     ROF_tasks=$((ROF_tasks * rof_omp_num_threads))
+     rof_petlist_bounds="${n} $((n + ROF_tasks - 1))"
+     n=$((n + ROF_tasks))
   fi
 
   # CHM
@@ -224,6 +244,7 @@ function compute_petbounds_and_tasks_esmf_threading() {
     echo "OCN_petlist_bounds: ${ocn_petlist_bounds:-}"
     echo "ICE_petlist_bounds: ${ice_petlist_bounds:-}"
     echo "WAV_petlist_bounds: ${wav_petlist_bounds:-}"
+    echo "ROF_petlist_bounds: ${rof_petlist_bounds:-}"
     echo "CHM_petlist_bounds: ${chm_petlist_bounds:-}"
     echo "MED_petlist_bounds: ${med_petlist_bounds:-}"
     echo "AQM_petlist_bounds: ${aqm_petlist_bounds:-}"
